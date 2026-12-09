@@ -167,9 +167,10 @@ button {
 }
 
 /* ---------- Haunted Mansion 3D Gate Intro Overlay ---------- */
+html.intro-locked,
 body.intro-locked {
   overflow: hidden;
-  height: 100dvh;
+  overscroll-behavior: none;
 }
 
 .gate-intro {

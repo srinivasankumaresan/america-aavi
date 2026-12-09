@@ -1251,46 +1251,97 @@
     const replayBtn = document.getElementById('replay-intro-btn');
     if (!intro) return;
 
+    function forceScrollTop() {
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    function lockScroll(locked) {
+      document.documentElement.classList.toggle('intro-locked', locked);
+      document.body.classList.toggle('intro-locked', locked);
+    }
+
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    } catch (_) {}
+    lockScroll(true);
+    forceScrollTop();
+
     let isOpening = false;
     let hideTimer = null;
+
+    function finishReveal() {
+      if (document.activeElement && intro.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      intro.hidden = true;
+      lockScroll(false);
+      forceScrollTop();
+      requestAnimationFrame(forceScrollTop);
+      setTimeout(forceScrollTop, 60);
+    }
 
     function openGates(instant) {
       if (isOpening) return;
       isOpening = true;
       clearTimeout(hideTimer);
 
+      if (document.activeElement && intro.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      forceScrollTop();
+
       if (instant) {
-        intro.hidden = true;
         intro.classList.remove('opening', 'opened');
-        document.body.classList.remove('intro-locked');
+        finishReveal();
         return;
       }
 
       playGateCreakSound();
       // Trigger single continuous GPU-composited swing + zoom + dissolve
       requestAnimationFrame(() => {
+        forceScrollTop();
         intro.classList.add('opening', 'opened');
       });
 
-      hideTimer = setTimeout(() => {
-        intro.hidden = true;
-        document.body.classList.remove('intro-locked');
-      }, 1900);
+      hideTimer = setTimeout(finishReveal, 1900);
     }
 
     function replayIntro() {
       clearTimeout(hideTimer);
       isOpening = false;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      forceScrollTop();
       intro.hidden = false;
       intro.classList.remove('opening', 'opened');
-      document.body.classList.add('intro-locked');
+      lockScroll(true);
       void intro.offsetWidth;
     }
 
-    if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); openGates(false); });
-    if (stage) stage.addEventListener('click', () => openGates(false));
-    if (skipBtn) skipBtn.addEventListener('click', (e) => { e.stopPropagation(); openGates(true); });
+    if (openBtn) {
+      openBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openGates(false);
+      });
+    }
+    if (stage) {
+      stage.addEventListener('click', (e) => {
+        e.preventDefault();
+        openGates(false);
+      });
+    }
+    if (skipBtn) {
+      skipBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openGates(true);
+      });
+    }
     if (replayBtn) replayBtn.addEventListener('click', replayIntro);
   }
 
