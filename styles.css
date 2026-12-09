@@ -416,37 +416,43 @@ body.intro-locked {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
-.intro-scary-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.45rem, 9.5vw, 5.4rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: 0.1em;
-  margin: 0 0 0.65rem;
-  color: #f6efe2;
+.intro-logo-wrap {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.intro-movie-logo {
+  width: min(560px, 88vw);
+  height: auto;
   opacity: 0;
+  filter:
+    drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 28px rgba(214, 54, 54, 0.52));
   animation:
-    scaryTitleReveal 1.35s cubic-bezier(0.18, 0.85, 0.32, 1) 0.45s forwards,
-    scaryTitleFlicker 5.2s ease-in-out 2s infinite;
-  text-shadow:
-    0 2px 0 #3a0b0b,
-    0 8px 28px rgba(0, 0, 0, 0.95),
-    0 0 36px rgba(214, 54, 54, 0.55);
+    scaryLogoReveal 1.4s cubic-bezier(0.18, 0.85, 0.32, 1) 0.4s forwards,
+    scaryLogoFlicker 5.4s ease-in-out 2s infinite;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.intro-scary-title .intro-aavi {
-  color: #e63939;
-  text-shadow:
-    0 2px 0 #260505,
-    0 0 26px rgba(230, 57, 57, 0.8),
-    0 0 54px rgba(242, 184, 48, 0.35);
-}
-
-body.lang-ta .intro-scary-title {
+.intro-tamil-sub {
+  display: none;
+  margin-top: 0.35rem;
   font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 4.2vw, 1.65rem);
+  font-weight: 800;
+  color: var(--amber);
   letter-spacing: 0 !important;
-  font-size: clamp(2.1rem, 8.5vw, 4.4rem);
-  line-height: 1.2;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95), 0 0 22px rgba(214, 54, 54, 0.55);
+  opacity: 0;
+  animation: introFadeRise 0.85s ease 0.95s forwards;
+}
+
+body.lang-ta .intro-tamil-sub {
+  display: block;
 }
 
 @keyframes introFadeRise {
@@ -454,18 +460,50 @@ body.lang-ta .intro-scary-title {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes scaryTitleReveal {
-  0% { opacity: 0; transform: scale(1.22) translateY(8px); filter: blur(10px); }
-  55% { opacity: 0.92; transform: scale(0.99) translateY(0); filter: blur(1px); }
-  70% { opacity: 0.45; transform: translateX(-2px); filter: blur(0); }
-  85% { opacity: 1; transform: translateX(2px); }
-  100% { opacity: 1; transform: scale(1) translateX(0); filter: blur(0); }
+@keyframes scaryLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.24) translateY(10px);
+    filter: blur(12px) brightness(0.4) drop-shadow(0 0 40px rgba(214, 54, 54, 0.9));
+  }
+  52% {
+    opacity: 0.95;
+    transform: scale(0.98) translateY(0);
+    filter: blur(1px) brightness(1.15) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 34px rgba(242, 184, 48, 0.65));
+  }
+  68% {
+    opacity: 0.5;
+    transform: translateX(-2px);
+    filter: blur(0) brightness(0.75) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95));
+  }
+  84% {
+    opacity: 1;
+    transform: translateX(2px);
+    filter: brightness(1.1) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 32px rgba(214, 54, 54, 0.65));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 28px rgba(214, 54, 54, 0.52));
+  }
 }
 
-@keyframes scaryTitleFlicker {
-  0%, 92%, 96%, 100% { opacity: 1; transform: translateX(0); }
-  93% { opacity: 0.62; transform: translateX(-1px); }
-  94.5% { opacity: 0.96; transform: translateX(1px); }
+@keyframes scaryLogoFlicker {
+  0%, 91%, 96%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 28px rgba(214, 54, 54, 0.52));
+  }
+  92.5% {
+    opacity: 0.64;
+    transform: translateX(-1.5px);
+    filter: brightness(0.8) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.95));
+  }
+  94% {
+    opacity: 1;
+    transform: translateX(1.5px);
+    filter: brightness(1.22) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 38px rgba(242, 184, 48, 0.72));
+  }
 }
 
 .intro-tagline {
