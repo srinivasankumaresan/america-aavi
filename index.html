@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>America Aavi — Worldwide December 11 Release | Comedy Horror & U.S. Theatre List</title>
-  <meta name="description" content="Maaveeran Napoleon stars in America Aavi, the first Tamil comedy-horror film shot entirely in the United States. Releases worldwide December 11, 2026. Browse all 27 U.S. theatres, watch the trailer, and explore cast & story." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>America Aavi — Worldwide December 11 Release | Comedy Horror &amp; U.S. Theatre List</title>
+  <meta name="description" content="Maaveeran Napoleon stars in America Aavi, the first Tamil comedy-horror film shot entirely in the United States. Releases worldwide December 11, 2026. Browse all 27 U.S. theatres, watch the trailer, and explore cast &amp; story." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,30 +18,38 @@
     <div class="container nav-inner">
       <a href="#top" class="brand-mark" id="brand-home">
         <span class="brand-ghost" aria-hidden="true">👻</span>
-        <span>AMERICA AAVI</span>
+        <span data-i18n="brandName">AMERICA AAVI</span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="primary-nav">
-          <li><a href="#theatres">U.S. Theatres</a></li>
-          <li><a href="#story">The Story</a></li>
-          <li><a href="#gallery">Posters</a></li>
-          <li><a href="#cast-crew">Cast &amp; Crew</a></li>
-          <li><a href="#quiz">Ghost Quiz</a></li>
+          <li><a href="#theatres" data-i18n="navTheatres">U.S. Theatres</a></li>
+          <li><a href="#story" data-i18n="navStory">The Story</a></li>
+          <li><a href="#gallery" data-i18n="navPosters">Posters</a></li>
+          <li><a href="#cast-crew" data-i18n="navCast">Cast &amp; Crew</a></li>
+          <li><a href="#quiz" data-i18n="navQuiz">Ghost Quiz</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="lang-en-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="lang-ta-btn" data-set-lang="ta" aria-pressed="false">தமிழ்</button>
+        </div>
+
         <button
           type="button"
           class="btn btn-flashlight"
           id="flashlight-toggle"
           aria-pressed="false"
           title="Toggle haunted mansion flashlight beam"
+          data-i18n="lanternBtn"
         >
           🔦 Lantern
         </button>
-        <a href="#theatres" class="btn btn-primary" id="nav-tickets-cta">Find Theatres</a>
+
+        <a href="#theatres" class="btn btn-primary" id="nav-tickets-cta" data-i18n="navFindTheatres">Find Theatres</a>
+
         <button
           type="button"
           class="mobile-menu-btn"
@@ -66,49 +74,49 @@
 
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="hero-eyebrow">Jeevan Films Presents &bull; Worldwide Theatrical Release</p>
-          <h1 class="hero-title">AMERICA <span class="title-aavi">AAVI</span></h1>
-          <p class="hero-subtitle">
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">Jeevan Films Presents &bull; Worldwide Theatrical Release</p>
+          <h1 class="hero-title" data-i18n-html="heroTitle">AMERICA <span class="title-aavi">AAVI</span></h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
             When spooky American spirits crash a lively Tamil household in Nashville, nobody leaves without screaming&mdash;mostly from laughing.
           </p>
 
           <div class="hero-meta-strip">
-            <span class="meta-item"><strong>Dec 11, 2026</strong> Worldwide</span>
+            <span class="meta-item" data-i18n-html="metaDate"><strong>Dec 11, 2026</strong> Worldwide</span>
             <span class="meta-sep">&bull;</span>
-            <span class="meta-item"><strong>Comedy Horror</strong></span>
+            <span class="meta-item" data-i18n-html="metaGenre"><strong>Comedy Horror</strong></span>
             <span class="meta-sep">&bull;</span>
-            <span class="meta-item"><strong>Tamil</strong> (1h 55m)</span>
+            <span class="meta-item" data-i18n-html="metaLang"><strong>Tamil</strong> (Subtitled)</span>
             <span class="meta-sep">&bull;</span>
-            <span class="meta-item"><strong>27 U.S. Theatres</strong></span>
+            <span class="meta-item" data-i18n-html="metaCount"><strong>27 U.S. Theatres</strong></span>
           </div>
 
           <div class="countdown-box" aria-live="polite">
             <div class="countdown-header">
-              <span id="countdown-status-label">Haunting Cinemas Worldwide</span>
-              <span>December 11, 2026</span>
+              <span id="countdown-status-label" data-i18n="cdStatus">Haunting Cinemas Worldwide</span>
+              <span data-i18n="cdDate">December 11, 2026</span>
             </div>
             <div class="countdown-grid" id="countdown-grid">
               <div class="cd-unit">
                 <span class="cd-num" id="cd-days">00</span>
-                <span class="cd-label">Days</span>
+                <span class="cd-label" data-i18n="cdDays">Days</span>
               </div>
               <div class="cd-unit">
                 <span class="cd-num" id="cd-hours">00</span>
-                <span class="cd-label">Hours</span>
+                <span class="cd-label" data-i18n="cdHours">Hours</span>
               </div>
               <div class="cd-unit">
                 <span class="cd-num" id="cd-mins">00</span>
-                <span class="cd-label">Mins</span>
+                <span class="cd-label" data-i18n="cdMins">Mins</span>
               </div>
               <div class="cd-unit">
                 <span class="cd-num" id="cd-secs">00</span>
-                <span class="cd-label">Secs</span>
+                <span class="cd-label" data-i18n="cdSecs">Secs</span>
               </div>
             </div>
           </div>
 
           <div class="hero-cta-row">
-            <a href="#theatres" class="btn btn-primary" id="hero-find-theatres">
+            <a href="#theatres" class="btn btn-primary" id="hero-find-theatres" data-i18n="heroCtaTheatres">
               🎟️ Browse U.S. Theatre List
             </a>
             <button
@@ -116,10 +124,11 @@
               class="btn btn-crimson"
               id="hero-watch-trailer"
               data-open-trailer="official"
+              data-i18n="heroCtaTrailer"
             >
               ▶ Watch Official Trailer
             </button>
-            <button type="button" class="btn btn-ghost" id="hero-open-theatre-poster">
+            <button type="button" class="btn btn-ghost" id="hero-open-theatre-poster" data-i18n="heroCtaPoster">
               View Official Theatre Poster
             </button>
           </div>
@@ -132,18 +141,18 @@
               alt="America Aavi official main theatrical release poster featuring Maaveeran Napoleon and ensemble cast in front of a haunted American house"
             />
             <div class="poster-caption-bar">
-              <span>Maaveeran Napoleon &bull; Dir. Thanjai JPR</span>
-              <button type="button" class="poster-zoom-btn" id="zoom-main-poster">Expand</button>
+              <span data-i18n="posterCaption">Maaveeran Napoleon &bull; Dir. Thanjai JPR</span>
+              <button type="button" class="poster-zoom-btn" id="zoom-main-poster" data-i18n="expandBtn">Expand</button>
             </div>
           </div>
 
           <button type="button" class="ghost-whisper" id="ghost-whisper-btn" title="Click for another ghostly quip">
             <span class="ghost-avatar" aria-hidden="true">👻</span>
             <span>
-              <span class="ghost-whisper-label">Tap the Aavi &bull; House Rule #<span id="quip-num">1</span></span>
-              <span class="ghost-whisper-text" id="quip-text">
-                "200 doctors, scientists &amp; engineers on set&mdash;and not a single one could debug the ghost!"
+              <span class="ghost-whisper-label">
+                <span data-i18n="quipLabel">Tap the Aavi &bull; House Rule</span> #<span id="quip-num">1</span>
               </span>
+              <span class="ghost-whisper-text" id="quip-text"></span>
             </span>
           </button>
         </div>
@@ -155,19 +164,19 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Watch In Nearby Theatres &bull; Opening Dec 11</p>
-            <h2 class="section-title" id="theatres-heading">Official U.S. Theatre List</h2>
-            <p class="section-lead">
+            <p class="section-kicker" data-i18n="theatresKicker">Watch In Nearby Theatres &bull; Opening Dec 11</p>
+            <h2 class="section-title" id="theatres-heading" data-i18n="theatresHeading">Official U.S. Theatre List</h2>
+            <p class="section-lead" data-i18n-html="theatresLead">
               Playing across <strong>27 cinemas in 18 U.S. states</strong> including IMAX, RPX, and Cinemark XD auditoriums. Filter by state, chain, or city to plan your movie night.
             </p>
           </div>
-          <button type="button" class="btn btn-ghost" id="btn-view-list-poster">
+          <button type="button" class="btn btn-ghost" id="btn-view-list-poster" data-i18n="viewPosterListBtn">
             🖼️ View Official Poster List
           </button>
         </div>
 
         <div class="theatre-controls">
-          <div class="theatre-search-row">
+          <div class="theatre-search-top">
             <div class="search-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -178,12 +187,26 @@
                 id="theatre-search"
                 class="theatre-input"
                 placeholder="Search by city, theatre name, state (e.g. Plano, FL, IMAX)..."
+                data-i18n-placeholder="searchPlaceholder"
                 aria-label="Search theatres by city, name, or state"
               />
             </div>
 
+            <button
+              type="button"
+              class="btn btn-ghost mobile-filter-toggle"
+              id="mobile-filter-toggle"
+              aria-expanded="false"
+              aria-controls="theatre-secondary-filters"
+              data-i18n="filtersBtn"
+            >
+              ⚙️ Filters
+            </button>
+          </div>
+
+          <div class="theatre-secondary-filters" id="theatre-secondary-filters">
             <select id="chain-filter" class="theatre-select" aria-label="Filter by theatre chain">
-              <option value="ALL">All Chains (27)</option>
+              <option value="ALL" data-i18n="chainAll">All Chains (27)</option>
               <option value="REG">Regal (REG)</option>
               <option value="AMC">AMC Theatres (AMC)</option>
               <option value="CNMK">Cinemark (CNMK)</option>
@@ -193,29 +216,30 @@
             </select>
 
             <select id="format-filter" class="theatre-select" aria-label="Filter by screen format">
-              <option value="ALL">All Formats</option>
+              <option value="ALL" data-i18n="formatAll">All Formats</option>
               <option value="IMAX">IMAX Screens</option>
               <option value="RPX">Regal RPX</option>
               <option value="XD">Cinemark XD</option>
             </select>
 
             <button type="button" class="btn btn-ghost" id="saved-only-btn" aria-pressed="false">
-              ★ Saved (<span id="saved-count">0</span>)
+              ★ <span data-i18n="savedLabel">Saved</span> (<span id="saved-count">0</span>)
             </button>
           </div>
 
           <div class="filter-bar">
+            <p class="state-strip-hint" data-i18n="swipeStatesHint">Swipe states horizontally →</p>
             <div class="state-strip" id="state-strip" role="group" aria-label="Filter by U.S. state"></div>
           </div>
         </div>
 
         <div class="theatre-toolbar">
-          <div id="theatre-results-summary">Showing <strong>27</strong> of 27 U.S. theatres</div>
-          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-            <button type="button" class="mini-btn" id="reset-filters-btn" hidden>Reset Filters</button>
+          <div id="theatre-results-summary"></div>
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            <button type="button" class="mini-btn" id="reset-filters-btn" hidden data-i18n="resetFilters">Reset Filters</button>
             <div class="view-toggle" role="tablist" aria-label="Theatre list view mode">
-              <button type="button" id="view-cards-btn" class="active" role="tab" aria-selected="true">Ticket Stubs</button>
-              <button type="button" id="view-table-btn" role="tab" aria-selected="false">Full Table</button>
+              <button type="button" id="view-cards-btn" class="active" role="tab" aria-selected="true" data-i18n="viewCards">Ticket Stubs</button>
+              <button type="button" id="view-table-btn" role="tab" aria-selected="false" data-i18n="viewTable">Full Table</button>
             </div>
           </div>
         </div>
@@ -223,13 +247,13 @@
         <div id="theatre-cards-container" class="theatre-grid"></div>
         <div id="theatre-table-container" class="theatre-table-wrap" hidden></div>
         <div id="theatre-empty" class="empty-state" hidden>
-          <p style="margin:0 0 0.75rem;font-size:1.05rem;color:var(--ink-primary);">
+          <p style="margin:0 0 0.65rem;font-size:1.05rem;color:var(--ink-primary);" data-i18n="emptyTitle">
             👻 Boo! No theatres matched that filter.
           </p>
-          <p style="margin:0 0 1rem;font-size:0.9rem;">
+          <p style="margin:0 0 1rem;font-size:0.9rem;" data-i18n="emptySub">
             Try clearing your search or switching back to all 18 states.
           </p>
-          <button type="button" class="btn btn-primary" id="empty-reset-btn">Show All 27 Theatres</button>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn" data-i18n="showAllBtn">Show All 27 Theatres</button>
         </div>
       </div>
     </section>
@@ -239,111 +263,93 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">About The Film &bull; A Horror Fun Ride</p>
-            <h2 class="section-title" id="story-heading">More Than Just a Ghost Story</h2>
+            <p class="section-kicker" data-i18n="storyKicker">About The Film &bull; A Horror Fun Ride</p>
+            <h2 class="section-title" id="story-heading" data-i18n="storyHeading">More Than Just a Ghost Story</h2>
           </div>
         </div>
 
         <div class="story-grid">
           <div class="story-copy">
-            <p class="lead-para">
+            <p class="lead-para" data-i18n="storyP1">
               Inside a sprawling American estate in Nashville, Tennessee, a lively group of newcomers collides with uninvited supernatural guests, mysterious happenings, and escalating comedic misunderstandings.
             </p>
-            <p>
+            <p data-i18n-html="storyP2">
               Inspired by and filmed directly on <strong>Maaveeran Napoleon's real-life 3.5-acre estate in Nashville</strong>, <em>America Aavi</em> weaves paranormal chills, sharp business drama, slapstick chaos, and full-fledged Tamil song-and-dance numbers into an all-ages theatrical comedy-horror entertainer.
             </p>
-            <p>
+            <p data-i18n-html="storyP3">
               Beyond the haunted-house laughs, the title <strong>"Aavi"</strong> (meaning <em>ghost</em> or <em>spirit</em> in Tamil) carries a heartfelt double meaning&mdash;celebrating the determined immigrant spirit of real-life doctors, software engineers, scientists, and professors from over 40 countries who balanced their careers to bring this historic Tamil feature to life on American soil.
             </p>
 
             <div class="stats-ledger">
               <div class="stat-block">
-                <span class="stat-value">1st</span>
-                <p class="stat-desc">Tamil feature film shot completely in the United States using U.S.-based cinema enthusiasts &amp; technicians.</p>
+                <span class="stat-value" data-i18n="stat1Val">1st</span>
+                <p class="stat-desc" data-i18n="stat1Desc">Tamil feature film shot completely in the United States using U.S.-based cinema enthusiasts &amp; technicians.</p>
               </div>
               <div class="stat-block">
                 <span class="stat-value">200+</span>
-                <p class="stat-desc">Debutant actors introduced&mdash;real-life doctors, engineers, scientists, and university professors.</p>
+                <p class="stat-desc" data-i18n="stat2Desc">Debutant actors introduced&mdash;real-life doctors, engineers, scientists, and university professors.</p>
               </div>
               <div class="stat-block">
                 <span class="stat-value">40+</span>
-                <p class="stat-desc">Countries represented across the film's uniquely multicultural cast and crew.</p>
+                <p class="stat-desc" data-i18n="stat3Desc">Countries represented across the film's uniquely multicultural cast and crew.</p>
               </div>
               <div class="stat-block">
-                <span class="stat-value">75 Days</span>
-                <p class="stat-desc">Principal photography completed on a 3.5-acre haunted estate setting in Nashville, TN.</p>
+                <span class="stat-value" data-i18n="stat4Val">75 Days</span>
+                <p class="stat-desc" data-i18n="stat4Desc">Principal photography completed on a 3.5-acre haunted estate setting in Nashville, TN.</p>
               </div>
             </div>
           </div>
 
           <aside class="vibe-panel" aria-label="Comedy Horror Film Meter">
-            <h3>Spook-o-Meter &amp; Film Dossier</h3>
-            <p class="vibe-sub">What to expect when the lights dim on December 11</p>
+            <h3 data-i18n="vibeTitle">Spook-o-Meter &amp; Film Dossier</h3>
+            <p class="vibe-sub" data-i18n="vibeSub">What to expect when the lights dim on December 11</p>
 
             <div class="meter-row">
               <div class="meter-label">
-                <span>Comedy &amp; Chaos</span>
-                <span>95% Laugh Riot</span>
+                <span data-i18n="meter1Name">Comedy &amp; Chaos</span>
+                <span data-i18n="meter1Val">95% Laugh Riot</span>
               </div>
-              <div class="meter-track">
-                <div class="meter-fill fill-amber" style="width:95%;"></div>
-              </div>
+              <div class="meter-track"><div class="meter-fill fill-amber" style="width:95%;"></div></div>
             </div>
 
             <div class="meter-row">
               <div class="meter-label">
-                <span>Paranormal Chills</span>
-                <span>75% Haunted Fun</span>
+                <span data-i18n="meter2Name">Paranormal Chills</span>
+                <span data-i18n="meter2Val">75% Haunted Fun</span>
               </div>
-              <div class="meter-track">
-                <div class="meter-fill fill-mint" style="width:75%;"></div>
-              </div>
+              <div class="meter-track"><div class="meter-fill fill-mint" style="width:75%;"></div></div>
             </div>
 
             <div class="meter-row">
               <div class="meter-label">
-                <span>Family-Friendly Thrills</span>
-                <span>100% All-Ages</span>
+                <span data-i18n="meter3Name">Family-Friendly Thrills</span>
+                <span data-i18n="meter3Val">100% All-Ages</span>
               </div>
-              <div class="meter-track">
-                <div class="meter-fill fill-amber" style="width:100%;"></div>
-              </div>
+              <div class="meter-track"><div class="meter-fill fill-amber" style="width:100%;"></div></div>
             </div>
 
             <div class="meter-row">
               <div class="meter-label">
-                <span>Tamil Song, Dance &amp; Action</span>
-                <span>88% Festive Energy</span>
+                <span data-i18n="meter4Name">Tamil Song, Dance &amp; Action</span>
+                <span data-i18n="meter4Val">88% Festive Energy</span>
               </div>
-              <div class="meter-track">
-                <div class="meter-fill fill-crimson" style="width:88%;"></div>
-              </div>
+              <div class="meter-track"><div class="meter-fill fill-crimson" style="width:88%;"></div></div>
             </div>
 
             <ul class="facts-list">
-              <li><span>Release Date</span><strong>December 11, 2026 (Worldwide)</strong></li>
-              <li><span>Language</span><strong>Tamil (English Subtitled)</strong></li>
-              <li><span>U.S. Distribution</span><strong>Prime Media / Jeevan Films</strong></li>
-              <li><span>Production Banner</span><strong>Jeevan Films</strong></li>
-              <li><span>Audio Label</span><strong>Jeevan Records</strong></li>
-              <li><span>Filming Location</span><strong>Nashville, Tennessee (USA)</strong></li>
+              <li><span data-i18n="factReleaseLbl">Release Date</span><strong data-i18n="factReleaseVal">December 11, 2026 (Worldwide)</strong></li>
+              <li><span data-i18n="factLangLbl">Language</span><strong data-i18n="factLangVal">Tamil (English Subtitled)</strong></li>
+              <li><span data-i18n="factDistLbl">U.S. Distribution</span><strong>Prime Media / Jeevan Films</strong></li>
+              <li><span data-i18n="factBannerLbl">Production Banner</span><strong>Jeevan Films</strong></li>
+              <li><span data-i18n="factAudioLbl">Audio Label</span><strong>Jeevan Records</strong></li>
+              <li><span data-i18n="factLocLbl">Filming Location</span><strong>Nashville, Tennessee (USA)</strong></li>
             </ul>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.35rem;">
-              <button
-                type="button"
-                class="btn btn-crimson"
-                style="flex:1;"
-                data-open-trailer="official"
-              >
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.3rem;">
+              <button type="button" class="btn btn-crimson" style="flex:1;" data-open-trailer="official" data-i18n="officialTrailerBtn">
                 ▶ Official Trailer
               </button>
-              <button
-                type="button"
-                class="btn btn-ghost"
-                style="flex:1;"
-                data-open-trailer="teaser"
-              >
+              <button type="button" class="btn btn-ghost" style="flex:1;" data-open-trailer="teaser" data-i18n="teaserBtn">
                 First Look Teaser
               </button>
             </div>
@@ -357,64 +363,64 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Official Artwork &amp; Posters</p>
-            <h2 class="section-title" id="gallery-heading">Inside the Haunted Mansion</h2>
-            <p class="section-lead">
-              Click any official poster or promotional still to inspect full-resolution artwork in the cinema lightbox.
+            <p class="section-kicker" data-i18n="galleryKicker">Official Artwork &amp; Posters</p>
+            <h2 class="section-title" id="gallery-heading" data-i18n="galleryHeading">Inside the Haunted Mansion</h2>
+            <p class="section-lead" data-i18n="galleryLead">
+              Tap any official poster or promotional still to inspect full-resolution artwork in the cinema lightbox.
             </p>
           </div>
         </div>
 
         <div class="gallery-grid" id="poster-gallery">
-          <article class="gallery-card wide" data-gallery-idx="0" tabindex="0" role="button" aria-label="Expand Haunted Mansion Gate Banner">
+          <article class="gallery-card wide" data-gallery-idx="0" tabindex="0" role="button">
             <div class="gallery-img-wrap">
               <img src="assets/mansion-banner.png" alt="Napoleon and cast standing before misty iron gates of a haunted American mansion" />
             </div>
             <div class="gallery-meta">
               <div>
-                <h3>At the Gates of the Estate</h3>
-                <p>Widescreen haunted mansion first-look featuring Napoleon &amp; cast</p>
+                <h3 data-i18n="gal0Title">At the Gates of the Estate</h3>
+                <p data-i18n="gal0Sub">Widescreen haunted mansion first-look featuring Napoleon &amp; cast</p>
               </div>
-              <span class="gallery-expand">Zoom ↗</span>
+              <span class="gallery-expand" data-i18n="zoomLabel">Zoom ↗</span>
             </div>
           </article>
 
-          <article class="gallery-card tall poster-contain" data-gallery-idx="1" tabindex="0" role="button" aria-label="Expand Main Theatrical Release Poster">
+          <article class="gallery-card tall poster-contain" data-gallery-idx="1" tabindex="0" role="button">
             <div class="gallery-img-wrap">
               <img src="assets/main-poster.jpg" alt="America Aavi Worldwide December 11 Release main theatrical poster" />
             </div>
             <div class="gallery-meta">
               <div>
-                <h3>Theatrical Release Poster</h3>
-                <p>Worldwide December 11 Release &bull; Glowing-eyes comedy-horror artwork</p>
+                <h3 data-i18n="gal1Title">Theatrical Release Poster</h3>
+                <p data-i18n="gal1Sub">Worldwide December 11 Release &bull; Comedy-Horror artwork</p>
               </div>
-              <span class="gallery-expand">Zoom ↗</span>
+              <span class="gallery-expand" data-i18n="zoomLabel">Zoom ↗</span>
             </div>
           </article>
 
-          <article class="gallery-card half poster-contain" data-gallery-idx="2" tabindex="0" role="button" aria-label="Expand Official U.S. Theatre List Poster">
+          <article class="gallery-card half poster-contain" data-gallery-idx="2" tabindex="0" role="button">
             <div class="gallery-img-wrap">
               <img src="assets/theatre-list-poster.jpg" alt="America Aavi Official U.S. Theatre List poster showing 27 theatres across 18 states" />
             </div>
             <div class="gallery-meta">
               <div>
-                <h3>Official U.S. Theatre List Poster</h3>
-                <p>All 27 cinemas from Arizona to Washington &bull; Dec 11 Release</p>
+                <h3 data-i18n="gal2Title">Official U.S. Theatre List Poster</h3>
+                <p data-i18n="gal2Sub">All 27 cinemas from Arizona to Washington &bull; Dec 11 Release</p>
               </div>
-              <span class="gallery-expand">Zoom ↗</span>
+              <span class="gallery-expand" data-i18n="zoomLabel">Zoom ↗</span>
             </div>
           </article>
 
-          <article class="gallery-card half poster-contain" data-gallery-idx="3" tabindex="0" role="button" aria-label="Expand Audio and Trailer Launch Ensemble Poster">
+          <article class="gallery-card half poster-contain" data-gallery-idx="3" tabindex="0" role="button">
             <div class="gallery-img-wrap">
               <img src="assets/ensemble-launch-poster.png" alt="America Aavi Audio and Trailer Launch poster featuring Napoleon in a cowboy hat surrounded by the ensemble cast" />
             </div>
             <div class="gallery-meta">
               <div>
-                <h3>Audio &amp; Trailer Launch Poster</h3>
-                <p>Showcasing Maaveeran Napoleon &amp; the 200+ U.S. ensemble newcomers</p>
+                <h3 data-i18n="gal3Title">Audio &amp; Trailer Launch Poster</h3>
+                <p data-i18n="gal3Sub">Showcasing Maaveeran Napoleon &amp; the 200+ U.S. ensemble newcomers</p>
               </div>
-              <span class="gallery-expand">Zoom ↗</span>
+              <span class="gallery-expand" data-i18n="zoomLabel">Zoom ↗</span>
             </div>
           </article>
         </div>
@@ -426,9 +432,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">The Makers &amp; Ghostbusters</p>
-            <h2 class="section-title" id="cast-heading">Cast &amp; Creative Team</h2>
-            <p class="section-lead">
+            <p class="section-kicker" data-i18n="castKicker">The Makers &amp; Ghostbusters</p>
+            <h2 class="section-title" id="cast-heading" data-i18n="castHeading">Cast &amp; Creative Team</h2>
+            <p class="section-lead" data-i18n="castLead">
               Led by veteran star Maaveeran Napoleon alongside debutant director Thanjai JPR and over 200 fresh faces across the United States.
             </p>
           </div>
@@ -436,55 +442,55 @@
 
         <div class="lead-credits-grid">
           <div class="credit-hero-card">
-            <div class="credit-role">Starring &amp; Creative Supervision</div>
+            <div class="credit-role" data-i18n="roleLead">Starring &amp; Creative Supervision</div>
             <h3 class="credit-name">Maaveeran Napoleon</h3>
-            <p class="credit-note">Napoleon Duraisamy leads the comedy-horror adventure and mentored over 200 debutant U.S. actors on his Nashville estate.</p>
+            <p class="credit-note" data-i18n="noteLead">Napoleon Duraisamy leads the comedy-horror adventure and mentored over 200 debutant U.S. actors on his Nashville estate.</p>
           </div>
 
           <div class="credit-hero-card">
-            <div class="credit-role">Written &amp; Directed By</div>
+            <div class="credit-role" data-i18n="roleDirector">Written &amp; Directed By</div>
             <h3 class="credit-name">Thanjai JPR</h3>
-            <p class="credit-note">Directorial debut blending classic Tamil comedic timing, supernatural mystery, and American diaspora life.</p>
+            <p class="credit-note" data-i18n="noteDirector">Directorial debut blending classic Tamil comedic timing, supernatural mystery, and American diaspora life.</p>
           </div>
 
           <div class="credit-hero-card">
-            <div class="credit-role">Produced By &bull; Jeevan Films</div>
+            <div class="credit-role" data-i18n="roleProducer">Produced By &bull; Jeevan Films</div>
             <h3 class="credit-name">Dhanoosh &amp; Gunal Napoleon</h3>
-            <p class="credit-note">Produced under the Jeevan Films banner with worldwide theatrical distribution and audio on Jeevan Records.</p>
+            <p class="credit-note" data-i18n="noteProducer">Produced under the Jeevan Films banner with worldwide theatrical distribution and audio on Jeevan Records.</p>
           </div>
 
           <div class="credit-hero-card">
-            <div class="credit-role">Music &amp; Background Score</div>
+            <div class="credit-role" data-i18n="roleMusic">Music &amp; Background Score</div>
             <h3 class="credit-name">Adish Uthrian</h3>
-            <p class="credit-note">Spooky thrills meet festive Tamil melodies, with lyrics penned by Snehan and Thanjai JPR.</p>
+            <p class="credit-note" data-i18n="noteMusic">Spooky thrills meet festive Tamil melodies, with lyrics penned by Snehan and Thanjai JPR.</p>
           </div>
         </div>
 
         <div class="crew-billing">
           <div class="crew-billing-head">
-            <h3>Full Technical Crew Billing</h3>
+            <h3 data-i18n="crewHeading">Full Technical Crew Billing</h3>
             <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);">Jeevan Films &bull; Jeevan Records</span>
           </div>
           <dl class="crew-grid">
-            <div class="crew-item"><dt>Cinematography (DOP)</dt><dd>Nashville Prabhu</dd></div>
-            <div class="crew-item"><dt>Editor</dt><dd>Linu M.</dd></div>
-            <div class="crew-item"><dt>Lyrics</dt><dd>Snehan &amp; Thanjai JPR</dd></div>
-            <div class="crew-item"><dt>Stunts</dt><dd>Stunt Siva &amp; Jeron Bray</dd></div>
-            <div class="crew-item"><dt>Choreography</dt><dd>Kala Master</dd></div>
-            <div class="crew-item"><dt>Art Direction</dt><dd>Indhu Rajkumar</dd></div>
-            <div class="crew-item"><dt>Make-up</dt><dd>Hemamalini Suresh</dd></div>
-            <div class="crew-item"><dt>Costumes</dt><dd>Mythili Venkatesh</dd></div>
+            <div class="crew-item"><dt data-i18n="crewDop">Cinematography (DOP)</dt><dd>Nashville Prabhu</dd></div>
+            <div class="crew-item"><dt data-i18n="crewEditor">Editor</dt><dd>Linu M.</dd></div>
+            <div class="crew-item"><dt data-i18n="crewLyrics">Lyrics</dt><dd>Snehan &amp; Thanjai JPR</dd></div>
+            <div class="crew-item"><dt data-i18n="crewStunts">Stunts</dt><dd>Stunt Siva &amp; Jeron Bray</dd></div>
+            <div class="crew-item"><dt data-i18n="crewChoreo">Choreography</dt><dd>Kala Master</dd></div>
+            <div class="crew-item"><dt data-i18n="crewArt">Art Direction</dt><dd>Indhu Rajkumar</dd></div>
+            <div class="crew-item"><dt data-i18n="crewMakeup">Make-up</dt><dd>Hemamalini Suresh</dd></div>
+            <div class="crew-item"><dt data-i18n="crewCostumes">Costumes</dt><dd>Mythili Venkatesh</dd></div>
             <div class="crew-item"><dt>VFX</dt><dd>Lakshmanan &amp; Fazil</dd></div>
-            <div class="crew-item"><dt>Sound Design &amp; Mixing</dt><dd>Anand Ramachandran &amp; Arun S. Mani</dd></div>
-            <div class="crew-item"><dt>Sound Recording</dt><dd>R. Periyasamy</dd></div>
-            <div class="crew-item"><dt>DI Colorist</dt><dd>Naveen Sabapathy</dd></div>
-            <div class="crew-item"><dt>Post Production Supervisor</dt><dd>L. Jawahar</dd></div>
-            <div class="crew-item"><dt>Production Supervision</dt><dd>P.M. Sivakumar</dd></div>
-            <div class="crew-item"><dt>Production Controller</dt><dd>Lijo Joseph (USA)</dd></div>
-            <div class="crew-item"><dt>Line Producer</dt><dd>Seetharama Raj</dd></div>
-            <div class="crew-item"><dt>Production Manager</dt><dd>R. Kunjithapadham</dd></div>
-            <div class="crew-item"><dt>Office Administration</dt><dd>R.M. Nathan &amp; Dr. Ajay Nagarajan</dd></div>
-            <div class="crew-item"><dt>Stills &amp; Posters</dt><dd>Vivek Raju</dd></div>
+            <div class="crew-item"><dt data-i18n="crewSoundDesign">Sound Design &amp; Mixing</dt><dd>Anand Ramachandran &amp; Arun S. Mani</dd></div>
+            <div class="crew-item"><dt data-i18n="crewSoundRec">Sound Recording</dt><dd>R. Periyasamy</dd></div>
+            <div class="crew-item"><dt data-i18n="crewDi">DI Colorist</dt><dd>Naveen Sabapathy</dd></div>
+            <div class="crew-item"><dt data-i18n="crewPost">Post Production Supervisor</dt><dd>L. Jawahar</dd></div>
+            <div class="crew-item"><dt data-i18n="crewProdSup">Production Supervision</dt><dd>P.M. Sivakumar</dd></div>
+            <div class="crew-item"><dt data-i18n="crewProdCtrl">Production Controller</dt><dd>Lijo Joseph (USA)</dd></div>
+            <div class="crew-item"><dt data-i18n="crewLineProd">Line Producer</dt><dd>Seetharama Raj</dd></div>
+            <div class="crew-item"><dt data-i18n="crewProdMgr">Production Manager</dt><dd>R. Kunjithapadham</dd></div>
+            <div class="crew-item"><dt data-i18n="crewAdmin">Office Administration</dt><dd>R.M. Nathan &amp; Dr. Ajay Nagarajan</dd></div>
+            <div class="crew-item"><dt data-i18n="crewStills">Stills &amp; Posters</dt><dd>Vivek Raju</dd></div>
             <div class="crew-item"><dt>PRO</dt><dd>Singaravelu &ndash; Sathish (S2)</dd></div>
           </dl>
         </div>
@@ -496,9 +502,9 @@
       <div class="container">
         <div class="section-head" style="justify-content:center;text-align:center;">
           <div>
-            <p class="section-kicker">Interactive Comedy-Horror Check</p>
-            <h2 class="section-title" id="quiz-heading">Would You Survive the America Aavi Mansion?</h2>
-            <p class="section-lead" style="margin-inline:auto;">
+            <p class="section-kicker" data-i18n="quizKicker">Interactive Comedy-Horror Check</p>
+            <h2 class="section-title" id="quiz-heading" data-i18n="quizHeading">Would You Survive the America Aavi Mansion?</h2>
+            <p class="section-lead" style="margin-inline:auto;" data-i18n="quizLead">
               Answer 3 quick haunted-house scenarios to unlock your official opening-night character badge.
             </p>
           </div>
@@ -513,34 +519,50 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-brand">AMERICA AAVI</p>
-        <p style="margin:0 0 0.35rem;">Jeevan Films Presents &bull; Audio on Jeevan Records &bull; Worldwide Release December 11, 2026</p>
-        <p style="margin:0;font-size:0.8rem;">Showtimes and screen formats are subject to individual theatre schedules. Verify local listings before visiting.</p>
+        <p class="footer-brand" data-i18n="brandName">AMERICA AAVI</p>
+        <p style="margin:0 0 0.35rem;" data-i18n="footerCredit">Jeevan Films Presents &bull; Audio on Jeevan Records &bull; Worldwide Release December 11, 2026</p>
+        <p style="margin:0;font-size:0.8rem;" data-i18n="footerDisclaimer">Showtimes and screen formats are subject to individual theatre schedules. Verify local listings before visiting.</p>
       </div>
       <div class="footer-links">
-        <a href="#theatres">U.S. Theatres (27)</a>
-        <a href="#story">About the Film</a>
-        <a href="#gallery">Posters</a>
-        <a href="#cast-crew">Cast &amp; Crew</a>
-        <button type="button" class="mini-btn" data-open-trailer="official">Official Trailer ▶</button>
+        <a href="#theatres" data-i18n="footerTheatres">U.S. Theatres (27)</a>
+        <a href="#story" data-i18n="navStory">The Story</a>
+        <a href="#gallery" data-i18n="navPosters">Posters</a>
+        <a href="#cast-crew" data-i18n="navCast">Cast &amp; Crew</a>
+        <button type="button" class="mini-btn" data-open-trailer="official" data-i18n="officialTrailerBtn">▶ Official Trailer</button>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Sticky Bottom Quick Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Quick Mobile Actions">
+    <a href="#theatres" class="mobile-bar-btn bar-primary">
+      <span aria-hidden="true">🎟️</span>
+      <span data-i18n="mobBarTheatres">Theatres</span>
+    </a>
+    <button type="button" class="mobile-bar-btn" data-open-trailer="official">
+      <span aria-hidden="true">▶</span>
+      <span data-i18n="mobBarTrailer">Trailer</span>
+    </button>
+    <button type="button" class="mobile-bar-btn" id="mob-lang-toggle">
+      <span aria-hidden="true">🌐</span>
+      <span id="mob-lang-label">தமிழ்</span>
+    </button>
+  </nav>
 
   <!-- Lightbox Modal -->
   <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="modal-panel">
       <div class="modal-header">
         <h3 class="modal-title" id="lightbox-title">Poster Preview</h3>
-        <button type="button" class="modal-close" id="lightbox-close">✕ Close</button>
+        <button type="button" class="modal-close" id="lightbox-close" data-i18n="closeBtn">✕ Close</button>
       </div>
       <div class="modal-body">
         <img id="lightbox-img" src="" alt="" />
         <p id="lightbox-caption" style="margin:0;color:var(--ink-secondary);font-size:0.9rem;text-align:center;"></p>
         <div class="modal-nav">
-          <button type="button" class="btn btn-ghost" id="lightbox-prev">← Previous</button>
+          <button type="button" class="btn btn-ghost" id="lightbox-prev" data-i18n="prevBtn">← Previous</button>
           <span id="lightbox-counter" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--ink-muted);">1 / 4</span>
-          <button type="button" class="btn btn-ghost" id="lightbox-next">Next →</button>
+          <button type="button" class="btn btn-ghost" id="lightbox-next" data-i18n="nextBtn">Next →</button>
         </div>
       </div>
     </div>
@@ -550,8 +572,8 @@
   <div class="modal-backdrop" id="trailer-modal" role="dialog" aria-modal="true" aria-labelledby="trailer-modal-title">
     <div class="modal-panel" style="max-width:660px;">
       <div class="modal-header">
-        <h3 class="modal-title" id="trailer-modal-title">▶ America Aavi — Official Trailer &amp; Videos</h3>
-        <button type="button" class="modal-close" id="trailer-modal-close">✕ Close</button>
+        <h3 class="modal-title" id="trailer-modal-title" data-i18n="trailerModalTitle">▶ America Aavi — Official Trailer &amp; Videos</h3>
+        <button type="button" class="modal-close" id="trailer-modal-close" data-i18n="closeBtn">✕ Close</button>
       </div>
       <div class="modal-info-body" id="trailer-modal-body"></div>
     </div>
@@ -562,7 +584,7 @@
     <div class="modal-panel" style="max-width:620px;">
       <div class="modal-header">
         <h3 class="modal-title" id="theatre-modal-title">🎟️ Theatre Tickets &amp; Details</h3>
-        <button type="button" class="modal-close" id="theatre-modal-close">✕ Close</button>
+        <button type="button" class="modal-close" id="theatre-modal-close" data-i18n="closeBtn">✕ Close</button>
       </div>
       <div class="modal-info-body" id="theatre-modal-body"></div>
     </div>
