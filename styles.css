@@ -183,10 +183,10 @@ body.intro-locked {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.9s ease 1.15s, visibility 0.9s ease 1.15s;
+  will-change: opacity;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 1.05s, visibility 0.8s linear 1.05s;
 }
 
-.gate-intro.unlatching,
 .gate-intro.opening {
   pointer-events: none;
 }
@@ -201,7 +201,7 @@ body.intro-locked {
   display: none !important;
 }
 
-/* Haunted Mansion Backdrop behind the closed gates */
+/* Haunted Mansion Backdrop behind the closed gates (GPU transform-only zoom) */
 .intro-mansion-bg {
   position: absolute;
   inset: 0;
@@ -214,14 +214,13 @@ body.intro-locked {
   height: 100%;
   object-fit: cover;
   object-position: center 44%;
-  filter: brightness(0.74) contrast(1.12) saturate(0.95);
-  transform: scale(1.03);
-  transition: transform 2.05s cubic-bezier(0.22, 0.72, 0.24, 1), filter 1.5s ease;
+  transform: scale3d(1.03, 1.03, 1);
+  will-change: transform;
+  transition: transform 1.85s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .gate-intro.opening .intro-mansion-bg img {
-  transform: scale(1.28);
-  filter: brightness(1.08) contrast(1.08);
+  transform: scale3d(1.2, 1.2, 1);
 }
 
 .intro-mansion-bg::after {
@@ -229,8 +228,14 @@ body.intro-locked {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(242, 184, 48, 0.08), rgba(4, 8, 12, 0.66) 78%),
-    linear-gradient(180deg, rgba(4, 7, 11, 0.72) 0%, rgba(4, 7, 11, 0.14) 38%, rgba(4, 7, 11, 0.78) 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(242, 184, 48, 0.06), rgba(4, 8, 12, 0.72) 78%),
+    linear-gradient(180deg, rgba(4, 7, 11, 0.74) 0%, rgba(4, 7, 11, 0.22) 38%, rgba(4, 7, 11, 0.8) 100%);
+  will-change: opacity;
+  transition: opacity 1.3s ease;
+}
+
+.gate-intro.opening .intro-mansion-bg::after {
+  opacity: 0.32;
 }
 
 /* Atmospheric lightning flash */
@@ -239,27 +244,27 @@ body.intro-locked {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(circle at 55% 18%, rgba(220, 240, 255, 0.58), transparent 65%);
+  background: radial-gradient(circle at 55% 18%, rgba(220, 240, 255, 0.52), transparent 65%);
   opacity: 0;
+  will-change: opacity;
   animation: introLightning 7.5s infinite;
 }
 
-.gate-intro.unlatching .intro-lightning,
 .gate-intro.opening .intro-lightning {
-  animation: gateOpenFlash 0.85s ease-out forwards;
+  animation: gateOpenFlash 0.75s ease-out forwards;
 }
 
 @keyframes introLightning {
   0%, 44%, 48%, 51%, 88%, 92%, 100% { opacity: 0; }
-  45.5% { opacity: 0.7; }
-  49% { opacity: 0.35; }
-  89.5% { opacity: 0.55; }
+  45.5% { opacity: 0.65; }
+  49% { opacity: 0.32; }
+  89.5% { opacity: 0.5; }
 }
 
 @keyframes gateOpenFlash {
-  0% { opacity: 0.95; }
-  28% { opacity: 0.18; }
-  52% { opacity: 0.72; }
+  0% { opacity: 0.85; }
+  30% { opacity: 0.15; }
+  55% { opacity: 0.55; }
   100% { opacity: 0; }
 }
 
@@ -271,44 +276,47 @@ body.intro-locked {
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 48% 85% at 22% 95%, rgba(92, 225, 184, 0.15), transparent 72%),
-    radial-gradient(ellipse 52% 90% at 78% 98%, rgba(165, 200, 215, 0.16), transparent 70%);
+    radial-gradient(ellipse 48% 85% at 22% 95%, rgba(92, 225, 184, 0.14), transparent 72%),
+    radial-gradient(ellipse 52% 90% at 78% 98%, rgba(165, 200, 215, 0.15), transparent 70%);
+  will-change: transform, opacity;
   animation: introFogDrift 11s ease-in-out infinite alternate;
 }
 
 @keyframes introFogDrift {
-  0% { transform: translateX(-4%) scaleY(1); opacity: 0.75; }
-  100% { transform: translateX(4%) scaleY(1.1); opacity: 1; }
+  0% { transform: translate3d(-4%, 0, 0); opacity: 0.75; }
+  100% { transform: translate3d(4%, 0, 0); opacity: 1; }
 }
 
-/* Foreground mist banks that billow outward as the gates open */
+/* Foreground mist banks that billow outward smoothly on GPU */
 .intro-fog-bank {
   position: absolute;
   bottom: -6%;
-  width: 70%;
-  height: 44%;
+  width: 68%;
+  height: 42%;
   z-index: 5;
   pointer-events: none;
-  transition: transform 1.85s cubic-bezier(0.22, 0.65, 0.28, 1), opacity 1.5s ease;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1.65s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.35s ease;
 }
 
 .intro-fog-bank.fog-left {
   left: -12%;
-  background: radial-gradient(ellipse 65% 85% at 32% 85%, rgba(152, 195, 208, 0.24), transparent 72%);
+  background: radial-gradient(ellipse 65% 85% at 32% 85%, rgba(152, 195, 208, 0.22), transparent 72%);
 }
 
 .intro-fog-bank.fog-right {
   right: -12%;
-  background: radial-gradient(ellipse 65% 85% at 68% 85%, rgba(92, 225, 184, 0.18), transparent 72%);
+  background: radial-gradient(ellipse 65% 85% at 68% 85%, rgba(92, 225, 184, 0.16), transparent 72%);
 }
 
 .gate-intro.opening .intro-fog-bank.fog-left {
-  transform: translateX(-52%) scale(1.25);
+  transform: translate3d(-48%, 0, 0) scale3d(1.18, 1.18, 1);
   opacity: 0;
 }
 
 .gate-intro.opening .intro-fog-bank.fog-right {
-  transform: translateX(52%) scale(1.25);
+  transform: translate3d(48%, 0, 0) scale3d(1.18, 1.18, 1);
   opacity: 0;
 }
 
@@ -326,7 +334,7 @@ body.intro-locked {
 }
 
 .intro-skip-btn {
-  background: rgba(9, 14, 20, 0.74);
+  background: rgba(9, 14, 20, 0.82);
   border: 1px solid var(--border-strong);
   color: var(--ink-secondary);
   font-size: 0.8rem;
@@ -334,7 +342,6 @@ body.intro-locked {
   padding: 0.42rem 0.8rem;
   min-height: 36px;
   border-radius: 999px;
-  backdrop-filter: blur(8px);
 }
 
 .intro-skip-btn:hover {
@@ -342,7 +349,7 @@ body.intro-locked {
   border-color: var(--amber);
 }
 
-/* Photorealistic 3D Swinging Wrought-Iron Gates Stage */
+/* Photorealistic 3D Swinging Wrought-Iron Gates Stage (100% GPU Compositor) */
 .gate-stage {
   position: absolute;
   inset: 0;
@@ -350,7 +357,7 @@ body.intro-locked {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  perspective: 1180px;
+  perspective: 1200px;
   perspective-origin: 50% 48%;
   cursor: pointer;
 }
@@ -385,9 +392,9 @@ body.intro-locked {
 }
 
 @keyframes lanternFlicker {
-  0%, 100% { opacity: 0.92; box-shadow: 0 0 22px 6px rgba(242, 184, 48, 0.55); }
-  45% { opacity: 0.72; box-shadow: 0 0 14px 3px rgba(242, 184, 48, 0.35); }
-  50% { opacity: 1; box-shadow: 0 0 28px 9px rgba(242, 184, 48, 0.74); }
+  0%, 100% { opacity: 0.92; }
+  45% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 
 .gate-leaf {
@@ -395,10 +402,10 @@ body.intro-locked {
   width: 50%;
   height: 96%;
   transform-style: preserve-3d;
-  will-change: transform, filter;
-  transition:
-    transform 1.7s cubic-bezier(0.32, 0.04, 0.22, 1),
-    filter 1.5s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  transform: rotateY(0deg) translateZ(0);
 }
 
 .gate-leaf.gate-left {
@@ -407,39 +414,27 @@ body.intro-locked {
 
 .gate-leaf.gate-right {
   transform-origin: right center;
-  transition-delay: 0.11s;
 }
 
-/* Phase 1: Heavy rusted iron shudder when latch snaps open */
-.gate-intro.unlatching:not(.opening) .gate-leaf.gate-left {
-  animation: gateShudderLeft 0.24s ease-in-out;
-}
-
-.gate-intro.unlatching:not(.opening) .gate-leaf.gate-right {
-  animation: gateShudderRight 0.24s ease-in-out;
-}
-
-@keyframes gateShudderLeft {
-  0%, 100% { transform: rotateY(0deg); }
-  30% { transform: rotateY(-3.5deg); }
-  65% { transform: rotateY(2.2deg); }
-}
-
-@keyframes gateShudderRight {
-  0%, 100% { transform: rotateY(0deg); }
-  30% { transform: rotateY(3.5deg); }
-  65% { transform: rotateY(-2.2deg); }
-}
-
-/* Phase 2: Realistic inward 3D swing into the dark courtyard */
+/* Single continuous silky 3D swing (tiny organic unlatch give -> smooth inward swing) */
 .gate-intro.opening .gate-leaf.gate-left {
-  transform: rotateY(108deg) translateZ(18px);
-  filter: brightness(0.55) contrast(1.15);
+  animation: swingGateLeft 1.75s cubic-bezier(0.37, 0, 0.2, 1) forwards;
 }
 
 .gate-intro.opening .gate-leaf.gate-right {
-  transform: rotateY(-108deg) translateZ(18px);
-  filter: brightness(0.55) contrast(1.15);
+  animation: swingGateRight 1.8s cubic-bezier(0.37, 0, 0.2, 1) 0.06s forwards;
+}
+
+@keyframes swingGateLeft {
+  0%   { transform: rotateY(0deg) translateZ(0); }
+  8%   { transform: rotateY(-2.2deg) translateZ(0); }
+  100% { transform: rotateY(105deg) translateZ(0); }
+}
+
+@keyframes swingGateRight {
+  0%   { transform: rotateY(0deg) translateZ(0); }
+  8%   { transform: rotateY(2.2deg) translateZ(0); }
+  100% { transform: rotateY(-105deg) translateZ(0); }
 }
 
 .gate-img {
@@ -449,7 +444,7 @@ body.intro-locked {
   display: block;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.92));
+  transform: translateZ(0);
 }
 
 /* Lock both leaves seamlessly at the exact center meeting bar on all aspect ratios */
@@ -461,29 +456,30 @@ body.intro-locked {
   object-position: left bottom;
 }
 
-/* Center iron lock unlatch amber spark */
+/* Center iron lock unlatch amber spark (GPU transform + opacity only) */
 .gate-lock-glow {
   position: absolute;
   left: 50%;
   top: 56%;
   width: 160px;
   height: 160px;
-  transform: translate(-50%, -50%) scale(0.4);
+  transform: translate3d(-50%, -50%, 0) scale3d(0.4, 0.4, 1);
   border-radius: 50%;
   pointer-events: none;
   z-index: 7;
   opacity: 0;
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.92) 0%, rgba(242, 184, 48, 0.45) 38%, transparent 72%);
+  will-change: transform, opacity;
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.9) 0%, rgba(242, 184, 48, 0.42) 38%, transparent 72%);
 }
 
-.gate-intro.unlatching .gate-lock-glow {
+.gate-intro.opening .gate-lock-glow {
   animation: lockSparkBurst 0.55s ease-out forwards;
 }
 
 @keyframes lockSparkBurst {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
-  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); }
+  0%   { opacity: 0; transform: translate3d(-50%, -50%, 0) scale3d(0.35, 0.35, 1); }
+  25%  { opacity: 1; transform: translate3d(-50%, -50%, 0) scale3d(1.1, 1.1, 1); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale3d(1.65, 1.65, 1); }
 }
 
 /* Scary Movie Title & Gate Center Medallion */
@@ -498,12 +494,13 @@ body.intro-locked {
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  transition: opacity 0.6s ease, transform 0.85s cubic-bezier(0.22, 0.72, 0.24, 1);
+  will-change: transform, opacity;
+  transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .gate-intro.opening .intro-center-ui {
   opacity: 0;
-  transform: scale(1.16) translateY(-10px);
+  transform: translate3d(0, -10px, 0) scale3d(1.12, 1.12, 1);
 }
 
 .intro-presents {

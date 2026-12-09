@@ -1252,44 +1252,38 @@
     if (!intro) return;
 
     let isOpening = false;
-    let swingTimer = null;
     let hideTimer = null;
 
     function openGates(instant) {
       if (isOpening) return;
       isOpening = true;
-      clearTimeout(swingTimer);
       clearTimeout(hideTimer);
 
       if (instant) {
         intro.hidden = true;
-        intro.classList.remove('unlatching', 'opening', 'opened');
+        intro.classList.remove('opening', 'opened');
         document.body.classList.remove('intro-locked');
         return;
       }
 
       playGateCreakSound();
-      // Phase 1: Center iron latch sparks & heavy gates shudder
-      intro.classList.add('unlatching');
-
-      // Phase 2 & 3: Staggered 3D inward swing, parting mist, mansion zoom & dissolve
-      swingTimer = setTimeout(() => {
+      // Trigger single continuous GPU-composited swing + zoom + dissolve
+      requestAnimationFrame(() => {
         intro.classList.add('opening', 'opened');
-      }, 220);
+      });
 
       hideTimer = setTimeout(() => {
         intro.hidden = true;
         document.body.classList.remove('intro-locked');
-      }, 2250);
+      }, 1900);
     }
 
     function replayIntro() {
-      clearTimeout(swingTimer);
       clearTimeout(hideTimer);
       isOpening = false;
       window.scrollTo({ top: 0, behavior: 'instant' });
       intro.hidden = false;
-      intro.classList.remove('unlatching', 'opening', 'opened');
+      intro.classList.remove('opening', 'opened');
       document.body.classList.add('intro-locked');
       void intro.offsetWidth;
     }
