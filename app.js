@@ -1163,42 +1163,83 @@
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
 
-      // Subtle low haunted thunder thump
+      // 1. Metallic iron latch clank at t=0
+      const clank = ctx.createOscillator();
+      const clankGain = ctx.createGain();
+      clank.type = 'triangle';
+      clank.frequency.setValueAtTime(640, now);
+      clank.frequency.exponentialRampToValueAtTime(140, now + 0.14);
+      clankGain.gain.setValueAtTime(0.16, now);
+      clankGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      clank.connect(clankGain);
+      clankGain.connect(ctx.destination);
+      clank.start(now);
+      clank.stop(now + 0.18);
+
+      // 2. Deep haunted thunder / heavy gate sub-rumble
       const sub = ctx.createOscillator();
       const subGain = ctx.createGain();
       sub.type = 'sine';
-      sub.frequency.setValueAtTime(92, now);
-      sub.frequency.exponentialRampToValueAtTime(34, now + 0.9);
-      subGain.gain.setValueAtTime(0.18, now);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+      sub.frequency.setValueAtTime(84, now + 0.08);
+      sub.frequency.exponentialRampToValueAtTime(30, now + 1.45);
+      subGain.gain.setValueAtTime(0.001, now);
+      subGain.gain.linearRampToValueAtTime(0.18, now + 0.22);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
       sub.connect(subGain);
       subGain.connect(ctx.destination);
-      sub.start(now);
-      sub.stop(now + 1.05);
+      sub.start(now + 0.05);
+      sub.stop(now + 1.65);
 
-      // Metallic rusty iron gate creak sweep
-      const creak = ctx.createOscillator();
-      const creakFilter = ctx.createBiquadFilter();
-      const creakGain = ctx.createGain();
-      creak.type = 'sawtooth';
-      creak.frequency.setValueAtTime(165, now + 0.06);
-      creak.frequency.linearRampToValueAtTime(295, now + 0.48);
-      creak.frequency.linearRampToValueAtTime(138, now + 1.15);
-      creakFilter.type = 'bandpass';
-      creakFilter.frequency.setValueAtTime(520, now);
-      creakFilter.Q.setValueAtTime(6.5, now);
-      creakGain.gain.setValueAtTime(0.001, now);
-      creakGain.gain.linearRampToValueAtTime(0.065, now + 0.18);
-      creakGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
-      creak.connect(creakFilter);
-      creakFilter.connect(creakGain);
-      creakGain.connect(ctx.destination);
-      creak.start(now + 0.05);
-      creak.stop(now + 1.3);
+      // 3. Dual-harmonic rusty wrought-iron hinge creak
+      [1, 1.48].forEach((mult, idx) => {
+        const creak = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const start = now + 0.18 + idx * 0.12;
+        creak.type = 'sawtooth';
+        creak.frequency.setValueAtTime(148 * mult, start);
+        creak.frequency.linearRampToValueAtTime(265 * mult, start + 0.45);
+        creak.frequency.linearRampToValueAtTime(215 * mult, start + 0.85);
+        creak.frequency.linearRampToValueAtTime(122 * mult, start + 1.35);
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(480 * mult, start);
+        filter.Q.setValueAtTime(7.5, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.032, start + 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 1.38);
+        creak.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        creak.start(start);
+        creak.stop(start + 1.42);
+      });
+
+      // 4. Eerie wind / mist parting whoosh
+      const bufferSize = Math.floor(ctx.sampleRate * 1.4);
+      const noiseBuf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = noiseBuf;
+      const windFilter = ctx.createBiquadFilter();
+      windFilter.type = 'bandpass';
+      windFilter.frequency.setValueAtTime(280, now + 0.25);
+      windFilter.frequency.exponentialRampToValueAtTime(720, now + 0.9);
+      windFilter.frequency.exponentialRampToValueAtTime(220, now + 1.6);
+      windFilter.Q.setValueAtTime(2.4, now + 0.25);
+      const windGain = ctx.createGain();
+      windGain.gain.setValueAtTime(0.001, now + 0.2);
+      windGain.gain.linearRampToValueAtTime(0.06, now + 0.65);
+      windGain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+      noise.connect(windFilter);
+      windFilter.connect(windGain);
+      windGain.connect(ctx.destination);
+      noise.start(now + 0.2);
+      noise.stop(now + 1.65);
 
       setTimeout(() => {
         if (ctx.state !== 'closed') ctx.close().catch(() => {});
-      }, 1500);
+      }, 2100);
     } catch (_) {}
   }
 
@@ -1211,37 +1252,45 @@
     if (!intro) return;
 
     let isOpening = false;
+    let swingTimer = null;
     let hideTimer = null;
 
     function openGates(instant) {
       if (isOpening) return;
       isOpening = true;
+      clearTimeout(swingTimer);
       clearTimeout(hideTimer);
 
       if (instant) {
         intro.hidden = true;
-        intro.classList.remove('opening', 'opened');
+        intro.classList.remove('unlatching', 'opening', 'opened');
         document.body.classList.remove('intro-locked');
         return;
       }
 
       playGateCreakSound();
-      intro.classList.add('opening', 'opened');
+      // Phase 1: Center iron latch sparks & heavy gates shudder
+      intro.classList.add('unlatching');
+
+      // Phase 2 & 3: Staggered 3D inward swing, parting mist, mansion zoom & dissolve
+      swingTimer = setTimeout(() => {
+        intro.classList.add('opening', 'opened');
+      }, 220);
 
       hideTimer = setTimeout(() => {
         intro.hidden = true;
         document.body.classList.remove('intro-locked');
-      }, 1680);
+      }, 2250);
     }
 
     function replayIntro() {
+      clearTimeout(swingTimer);
       clearTimeout(hideTimer);
       isOpening = false;
       window.scrollTo({ top: 0, behavior: 'instant' });
       intro.hidden = false;
-      intro.classList.remove('opening', 'opened');
+      intro.classList.remove('unlatching', 'opening', 'opened');
       document.body.classList.add('intro-locked');
-      // Force reflow so title entrance animations replay crisply
       void intro.offsetWidth;
     }
 
