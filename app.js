@@ -183,7 +183,14 @@
       toastCopiedVideo: 'YouTube link copied to clipboard!',
       toastLanternOn: '🔦 Haunted Mansion Lantern ON — move cursor to explore!',
       toastLanternOff: 'Lantern turned off',
-      toastLangSwitched: 'Switched to English'
+      toastLangSwitched: 'Switched to English',
+      introSkip: 'Skip Intro ✕',
+      introPresents: 'Jeevan Films Presents • Maaveeran Napoleon',
+      introTitle: 'AMERICA <span class="intro-aavi">AAVI</span>',
+      introTagline: 'Comedy Horror • Worldwide December 11, 2026 Release',
+      introOpenBtn: '🔓 Click to Open the Gates',
+      introHint: 'Dare to enter the haunted Nashville mansion...',
+      replayIntroBtn: '🚪 Replay Gate Intro'
     },
     ta: {
       brandName: 'அமெரிக்கா ஆவி',
@@ -356,7 +363,14 @@
       toastCopiedVideo: 'YouTube இணைப்பு நகலெடுக்கப்பட்டது!',
       toastLanternOn: '🔦 பேய் பங்களா விளக்கு எரிகிறது — சுற்றிப் பாருங்கள்!',
       toastLanternOff: 'விளக்கு அணைக்கப்பட்டது',
-      toastLangSwitched: 'தமிழ் மொழிக்கு மாற்றப்பட்டது'
+      toastLangSwitched: 'தமிழ் மொழிக்கு மாற்றப்பட்டது',
+      introSkip: 'தவிர்க்க ✕',
+      introPresents: 'Jeevan Films வழங்கும் • Maaveeran Napoleon',
+      introTitle: 'அமெரிக்கா <span class="intro-aavi">ஆவி</span>',
+      introTagline: 'Comedy Horror • டிசம்பர் 11, 2026 உலகளாவிய வெளியீடு',
+      introOpenBtn: '🔓 கதவைத் திறக்க தட்டவும்',
+      introHint: 'Nashville திகில் பங்களாவிற்குள் நுழைய தைரியம் உள்ளதா?...' ,
+      replayIntroBtn: '🚪 நுழைவுக் காட்சியை மீண்டும் பார்'
     }
   };
 
@@ -647,15 +661,12 @@
     document.body.classList.toggle('lang-ta', lang === 'ta');
     saveToStorage();
 
-    // Update top switcher buttons & mobile bottom bar toggle
-    const enBtn = document.getElementById('lang-en-btn');
-    const taBtn = document.getElementById('lang-ta-btn');
-    if (enBtn && taBtn) {
-      enBtn.classList.toggle('active', lang === 'en');
-      enBtn.setAttribute('aria-pressed', String(lang === 'en'));
-      taBtn.classList.toggle('active', lang === 'ta');
-      taBtn.setAttribute('aria-pressed', String(lang === 'ta'));
-    }
+    // Update all switcher buttons (intro + top header + mobile bottom bar)
+    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      const isActive = btn.dataset.setLang === lang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
     const mobLangLabel = document.getElementById('mob-lang-label');
     if (mobLangLabel) {
       mobLangLabel.textContent = lang === 'en' ? 'தமிழ்' : 'English';
@@ -1144,8 +1155,105 @@
     }
   }
 
-  // 7. Wire Everything Up
+  // 7. Haunted Mansion Gate Intro Sequence + Synthesized Spooky Gate Creak
+  function playGateCreakSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      // Subtle low haunted thunder thump
+      const sub = ctx.createOscillator();
+      const subGain = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(92, now);
+      sub.frequency.exponentialRampToValueAtTime(34, now + 0.9);
+      subGain.gain.setValueAtTime(0.18, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+      sub.connect(subGain);
+      subGain.connect(ctx.destination);
+      sub.start(now);
+      sub.stop(now + 1.05);
+
+      // Metallic rusty iron gate creak sweep
+      const creak = ctx.createOscillator();
+      const creakFilter = ctx.createBiquadFilter();
+      const creakGain = ctx.createGain();
+      creak.type = 'sawtooth';
+      creak.frequency.setValueAtTime(165, now + 0.06);
+      creak.frequency.linearRampToValueAtTime(295, now + 0.48);
+      creak.frequency.linearRampToValueAtTime(138, now + 1.15);
+      creakFilter.type = 'bandpass';
+      creakFilter.frequency.setValueAtTime(520, now);
+      creakFilter.Q.setValueAtTime(6.5, now);
+      creakGain.gain.setValueAtTime(0.001, now);
+      creakGain.gain.linearRampToValueAtTime(0.065, now + 0.18);
+      creakGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+      creak.connect(creakFilter);
+      creakFilter.connect(creakGain);
+      creakGain.connect(ctx.destination);
+      creak.start(now + 0.05);
+      creak.stop(now + 1.3);
+
+      setTimeout(() => {
+        if (ctx.state !== 'closed') ctx.close().catch(() => {});
+      }, 1500);
+    } catch (_) {}
+  }
+
+  function initGateIntro() {
+    const intro = document.getElementById('gate-intro');
+    const stage = document.getElementById('gate-stage');
+    const openBtn = document.getElementById('open-gates-btn');
+    const skipBtn = document.getElementById('intro-skip-btn');
+    const replayBtn = document.getElementById('replay-intro-btn');
+    if (!intro) return;
+
+    let isOpening = false;
+    let hideTimer = null;
+
+    function openGates(instant) {
+      if (isOpening) return;
+      isOpening = true;
+      clearTimeout(hideTimer);
+
+      if (instant) {
+        intro.hidden = true;
+        intro.classList.remove('opening', 'opened');
+        document.body.classList.remove('intro-locked');
+        return;
+      }
+
+      playGateCreakSound();
+      intro.classList.add('opening', 'opened');
+
+      hideTimer = setTimeout(() => {
+        intro.hidden = true;
+        document.body.classList.remove('intro-locked');
+      }, 1680);
+    }
+
+    function replayIntro() {
+      clearTimeout(hideTimer);
+      isOpening = false;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      intro.hidden = false;
+      intro.classList.remove('opening', 'opened');
+      document.body.classList.add('intro-locked');
+      // Force reflow so title entrance animations replay crisply
+      void intro.offsetWidth;
+    }
+
+    if (openBtn) openBtn.addEventListener('click', (e) => { e.stopPropagation(); openGates(false); });
+    if (stage) stage.addEventListener('click', () => openGates(false));
+    if (skipBtn) skipBtn.addEventListener('click', (e) => { e.stopPropagation(); openGates(true); });
+    if (replayBtn) replayBtn.addEventListener('click', replayIntro);
+  }
+
+  // 8. Wire Everything Up
   function init() {
+    initGateIntro();
     initCountdown();
     applyLanguage(lang, false);
 

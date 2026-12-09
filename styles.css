@@ -166,12 +166,370 @@ button {
   outline-offset: 2px;
 }
 
+/* ---------- Haunted Mansion 3D Gate Intro Overlay ---------- */
+body.intro-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.gate-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  height: 100dvh;
+  width: 100%;
+  background: #04070b;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.85s ease 0.85s, visibility 0.85s ease 0.85s;
+}
+
+.gate-intro.opening {
+  pointer-events: none;
+}
+
+.gate-intro.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-intro[hidden] {
+  display: none !important;
+}
+
+/* Haunted Mansion Backdrop behind the closed gates */
+.intro-mansion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.intro-mansion-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.76) contrast(1.12) saturate(0.95);
+  transform: scale(1.04);
+  transition: transform 1.6s cubic-bezier(0.22, 0.75, 0.25, 1), filter 1.2s ease;
+}
+
+.gate-intro.opening .intro-mansion-bg img {
+  transform: scale(1.22);
+  filter: brightness(1.05) contrast(1.1);
+}
+
+.intro-mansion-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(242, 184, 48, 0.08), rgba(4, 8, 12, 0.68) 78%),
+    linear-gradient(180deg, rgba(4, 7, 11, 0.72) 0%, rgba(4, 7, 11, 0.18) 40%, rgba(4, 7, 11, 0.82) 100%);
+}
+
+/* Atmospheric lightning flash */
+.intro-lightning {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 55% 18%, rgba(220, 240, 255, 0.55), transparent 65%);
+  opacity: 0;
+  animation: introLightning 7.5s infinite;
+}
+
+.gate-intro.opening .intro-lightning {
+  animation: gateOpenFlash 0.65s ease-out forwards;
+}
+
+@keyframes introLightning {
+  0%, 44%, 48%, 51%, 88%, 92%, 100% { opacity: 0; }
+  45.5% { opacity: 0.7; }
+  49% { opacity: 0.35; }
+  89.5% { opacity: 0.55; }
+}
+
+@keyframes gateOpenFlash {
+  0% { opacity: 0.9; }
+  35% { opacity: 0.2; }
+  55% { opacity: 0.65; }
+  100% { opacity: 0; }
+}
+
+/* Rolling eerie mist */
+.intro-fog {
+  position: absolute;
+  inset: auto -15% 0 -15%;
+  height: 44%;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 85% at 22% 95%, rgba(92, 225, 184, 0.16), transparent 72%),
+    radial-gradient(ellipse 52% 90% at 78% 98%, rgba(165, 200, 215, 0.16), transparent 70%);
+  animation: introFogDrift 11s ease-in-out infinite alternate;
+}
+
+@keyframes introFogDrift {
+  0% { transform: translateX(-4%) scaleY(1); opacity: 0.75; }
+  100% { transform: translateX(4%) scaleY(1.1); opacity: 1; }
+}
+
+/* Top utility bar on intro (Language + Skip) */
+.intro-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 1rem 0.75rem;
+}
+
+.intro-skip-btn {
+  background: rgba(9, 14, 20, 0.72);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.8rem;
+  min-height: 36px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.intro-skip-btn:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+/* 3D Swinging Wrought-Iron Gates Stage */
+.gate-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  perspective: 1450px;
+  cursor: pointer;
+}
+
+.gate-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(18px, 3.8vw, 54px);
+  z-index: 6;
+  background: linear-gradient(90deg, #0b1016 0%, #1c2530 48%, #090d13 100%);
+  border-inline: 1px solid rgba(244, 239, 228, 0.08);
+  box-shadow: 0 0 36px rgba(0, 0, 0, 0.85);
+}
+
+.gate-pillar.pillar-left { left: 0; }
+.gate-pillar.pillar-right { right: 0; }
+
+.pillar-lantern {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 22px;
+  border-radius: 4px 4px 8px 8px;
+  background: radial-gradient(circle, #ffe48a 20%, #f2b830 70%, #b5650c 100%);
+  box-shadow: 0 0 22px 6px rgba(242, 184, 48, 0.55);
+  animation: lanternFlicker 3.6s ease-in-out infinite;
+}
+
+@keyframes lanternFlicker {
+  0%, 100% { opacity: 0.92; box-shadow: 0 0 22px 6px rgba(242, 184, 48, 0.55); }
+  45% { opacity: 0.72; box-shadow: 0 0 14px 3px rgba(242, 184, 48, 0.35); }
+  50% { opacity: 1; box-shadow: 0 0 28px 9px rgba(242, 184, 48, 0.72); }
+}
+
+.gate-leaf {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.45s cubic-bezier(0.22, 0.82, 0.28, 1);
+  will-change: transform;
+}
+
+.gate-leaf.gate-left {
+  transform-origin: left center;
+}
+
+.gate-leaf.gate-right {
+  transform-origin: right center;
+}
+
+.gate-intro.opening .gate-leaf.gate-left {
+  transform: rotateY(-108deg);
+}
+
+.gate-intro.opening .gate-leaf.gate-right {
+  transform: rotateY(108deg);
+}
+
+.gate-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
+}
+
+/* Scary Movie Title & Gate Center Medallion */
+.intro-center-ui {
+  position: relative;
+  z-index: 8;
+  text-align: center;
+  padding: 1.25rem;
+  max-width: 680px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.7s ease;
+}
+
+.gate-intro.opening .intro-center-ui {
+  opacity: 0;
+  transform: scale(1.12);
+}
+
+.intro-presents {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 2.2vw, 0.86rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ghost-mint);
+  margin: 0 0 0.7rem;
+  opacity: 0;
+  animation: introFadeRise 0.9s ease 0.2s forwards;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.intro-scary-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 9.5vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.65rem;
+  color: #f6efe2;
+  opacity: 0;
+  animation:
+    scaryTitleReveal 1.35s cubic-bezier(0.18, 0.85, 0.32, 1) 0.45s forwards,
+    scaryTitleFlicker 5.2s ease-in-out 2s infinite;
+  text-shadow:
+    0 2px 0 #3a0b0b,
+    0 8px 28px rgba(0, 0, 0, 0.95),
+    0 0 36px rgba(214, 54, 54, 0.55);
+}
+
+.intro-scary-title .intro-aavi {
+  color: #e63939;
+  text-shadow:
+    0 2px 0 #260505,
+    0 0 26px rgba(230, 57, 57, 0.8),
+    0 0 54px rgba(242, 184, 48, 0.35);
+}
+
+body.lang-ta .intro-scary-title {
+  font-family: var(--font-sans);
+  letter-spacing: 0 !important;
+  font-size: clamp(2.1rem, 8.5vw, 4.4rem);
+  line-height: 1.2;
+}
+
+@keyframes introFadeRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaryTitleReveal {
+  0% { opacity: 0; transform: scale(1.22) translateY(8px); filter: blur(10px); }
+  55% { opacity: 0.92; transform: scale(0.99) translateY(0); filter: blur(1px); }
+  70% { opacity: 0.45; transform: translateX(-2px); filter: blur(0); }
+  85% { opacity: 1; transform: translateX(2px); }
+  100% { opacity: 1; transform: scale(1) translateX(0); filter: blur(0); }
+}
+
+@keyframes scaryTitleFlicker {
+  0%, 92%, 96%, 100% { opacity: 1; transform: translateX(0); }
+  93% { opacity: 0.62; transform: translateX(-1px); }
+  94.5% { opacity: 0.96; transform: translateX(1px); }
+}
+
+.intro-tagline {
+  font-family: var(--font-editorial);
+  font-size: clamp(0.92rem, 2.8vw, 1.18rem);
+  color: #d7e1ec;
+  margin: 0 0 1.65rem;
+  max-width: 40ch;
+  opacity: 0;
+  animation: introFadeRise 0.9s ease 1.05s forwards;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+
+/* Interactive Padlock / Enter Gate Button */
+.gate-open-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.75rem;
+  min-height: 54px;
+  border-radius: 999px;
+  background: rgba(12, 18, 26, 0.88);
+  color: var(--amber);
+  border: 2px solid var(--amber);
+  font-size: clamp(0.92rem, 2.8vw, 1.04rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 0 rgba(242, 184, 48, 0.45), 0 14px 36px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  animation:
+    introFadeRise 0.85s ease 1.35s forwards,
+    gateBtnPulse 2.4s ease-in-out 2.2s infinite;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.gate-open-btn:hover {
+  background: var(--amber);
+  color: #11161c;
+  transform: scale(1.04);
+}
+
+@keyframes gateBtnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 184, 48, 0.45), 0 14px 36px rgba(0, 0, 0, 0.8); }
+  50% { box-shadow: 0 0 0 14px rgba(242, 184, 48, 0), 0 14px 36px rgba(0, 0, 0, 0.8); }
+}
+
+.intro-hint {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: rgba(244, 239, 228, 0.72);
+  opacity: 0;
+  animation: introFadeRise 0.85s ease 1.65s forwards;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}
+
 /* ---------- Top Navigation ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 45;
-  background: rgba(9, 14, 20, 0.92);
+  background: rgba(9, 14, 20, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -180,8 +538,10 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 0.75rem;
-  min-height: 64px;
+  min-height: 62px;
+  padding-block: 6px;
 }
 
 .brand-mark {
@@ -192,9 +552,17 @@ button {
   font-weight: 700;
   letter-spacing: 0.08em;
   font-size: 1rem;
+  line-height: 1;
   color: var(--ink-primary);
   white-space: nowrap;
   min-width: 0;
+  flex-shrink: 1;
+}
+
+.brand-mark span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .brand-mark .brand-ghost {
@@ -217,14 +585,14 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .nav-links a {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink-secondary);
   transition: color 0.2s ease;
@@ -238,8 +606,16 @@ button {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
   flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
+  min-height: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
 }
 
 /* Bilingual EN / தமிழ் Segmented Switcher */
@@ -251,6 +627,7 @@ button {
   border-radius: 999px;
   padding: 2px;
   gap: 2px;
+  height: 36px;
 }
 
 .lang-btn {
@@ -1708,27 +2085,28 @@ button {
   }
 }
 
-@media (max-width: 760px) {
-  body {
-    padding-bottom: 68px;
-  }
-
-  .container {
-    width: min(100% - 1.25rem, 1180px);
-  }
-
+@media (max-width: 900px) {
   .nav-inner {
-    min-height: 58px;
+    min-height: 56px;
+    gap: 0.5rem;
   }
 
   .brand-mark {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    gap: 0.45rem;
+  }
+
+  .brand-mark .brand-ghost {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
   }
 
   .nav-links {
     display: none;
     position: absolute;
-    top: 58px;
+    top: 56px;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -1746,7 +2124,7 @@ button {
 
   .nav-links a {
     display: block;
-    padding: 0.65rem 0.5rem;
+    padding: 0.7rem 0.65rem;
     border-radius: 6px;
     font-size: 0.96rem;
   }
@@ -1757,20 +2135,52 @@ button {
 
   .btn-flashlight,
   #nav-tickets-cta {
-    display: none;
+    display: none !important;
+  }
+
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .lang-switcher {
+    height: 36px;
+  }
+
+  .lang-btn {
+    padding: 0.3rem 0.58rem;
+    font-size: 0.75rem;
   }
 
   .mobile-menu-btn {
     display: inline-flex;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    width: min(100% - 1.25rem, 1180px);
   }
 
   .hero {
     min-height: auto;
-    padding: 1.75rem 0 2.5rem;
+    padding: 1.4rem 0 2.25rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    margin-bottom: 0.55rem;
   }
 
   .hero-title {
-    font-size: clamp(2.05rem, 9vw, 2.8rem);
+    font-size: clamp(2.05rem, 9.5vw, 2.75rem);
   }
 
   .hero-subtitle {
