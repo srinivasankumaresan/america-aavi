@@ -130,6 +130,16 @@ body.flashlight-active .flashlight-overlay {
   opacity: 1;
 }
 
+body.flashlight-active,
+body.flashlight-active * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='10,13 13,10 6,1 1,6' fill='%23f2b830' fill-opacity='0.75'/%3E%3Cpolygon points='15,18 18,15 28,25 25,28' fill='%23263547' stroke='%23f4efe4' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='10,14 14,10 19,14 14,19' fill='%23f2b830' stroke='%23090e14' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='20.5' cy='20.5' r='1.7' fill='%235ce1b8'/%3E%3C/svg%3E") 4 4, auto;
+}
+
+body.flashlight-active input[type="search"],
+body.flashlight-active input[type="text"] {
+  cursor: text;
+}
+
 img {
   max-width: 100%;
   display: block;
