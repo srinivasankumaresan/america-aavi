@@ -944,9 +944,37 @@ body.lang-ta .intro-tamil-sub {
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: 0.06em;
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.85rem;
   color: var(--ink-primary);
   text-shadow: 0 6px 28px rgba(0, 0, 0, 0.7);
+}
+
+.hero-logo-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 1rem;
+}
+
+.hero-movie-logo {
+  width: min(480px, 100%);
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(214, 54, 54, 0.32));
+}
+
+.hero-tamil-sub {
+  display: none;
+  margin-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+  font-weight: 800;
+  color: var(--amber);
+  letter-spacing: 0 !important;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
+}
+
+body.lang-ta .hero-tamil-sub {
+  display: block;
 }
 
 .hero-title .title-aavi {
